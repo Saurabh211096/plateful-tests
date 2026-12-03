@@ -73,10 +73,10 @@ export class ApiClient {
     return this.call('GET', '/api/v1/cart', undefined, c.token);
   }
 
-  /** Places a cash-on-delivery order from Spice Route Kitchen. */
-  async placeCodOrder(c: TestCustomer, items: { name: string; qty?: number }[] = [{ name: restaurants.main.items.paneerTikka.name }]): Promise<PlacedOrder> {
+  /** Places a cash-on-delivery order. Default restaurant: Spice Route Kitchen. */
+  async placeCodOrder(c: TestCustomer, items: { name: string; qty?: number }[] = [{ name: restaurants.main.items.paneerTikka.name }], slug = restaurants.main.slug): Promise<PlacedOrder> {
     await this.clearCart(c);
-    for (const it of items) await this.addToCart(c, it.name, it.qty ?? 1);
+    for (const it of items) await this.addToCart(c, it.name, it.qty ?? 1, slug);
     const res = await this.call<{ order: { orderNo: string; bill: { total: number } } }>('POST', '/api/v1/orders', { addressId: c.addressId, paymentMethod: 'cod' }, c.token);
     return { orderNo: res.order.orderNo, total: res.order.bill.total };
   }
@@ -92,6 +92,11 @@ export class ApiClient {
 
   async order(c: TestCustomer, orderNo: string) {
     return this.call('GET', `/api/v1/orders/${orderNo}`, undefined, c.token);
+  }
+
+  /** Repeat order: fills the cart with the items of a finished order. Returns the cart. */
+  async repeatOrder(c: TestCustomer, orderNo: string) {
+    return this.call('POST', `/api/v1/orders/${orderNo}/repeat`, undefined, c.token);
   }
 
   // ---------- staff ----------
@@ -110,6 +115,11 @@ export class ApiClient {
 
   async partnerReady(orderNo: string) {
     return this.call('POST', `/api/v1/partner/orders/${orderNo}/ready`, undefined, await this.staffLogin('partner'));
+  }
+
+  /** Ops admin: sets the menu price of an item. Always set it back at the end of the test. */
+  async setItemPrice(itemId: number, price: number) {
+    return this.call('PATCH', `/api/v1/admin/menu/items/${itemId}`, { price }, await this.staffLogin('admin'));
   }
 
   /** QA tool: moves an order to its next status (as the restaurant or rider would). */

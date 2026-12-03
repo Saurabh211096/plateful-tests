@@ -17,4 +17,9 @@ export class OrdersPage extends BasePage {
   card(orderNo: string): Locator {
     return this.cards.filter({ hasText: orderNo });
   }
+
+  /** Clicks Repeat order on a finished order. The app then opens the cart. */
+  async repeat(orderNo: string) {
+    await this.card(orderNo).getByRole('button', { name: 'Repeat order' }).click();
+  }
 }

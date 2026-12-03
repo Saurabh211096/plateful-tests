@@ -17,5 +17,6 @@
   },
   "second": { "name": "Dosa Corner", "slug": "dosa-corner-aundh", "item": "Masala Dosa" },
   "withUnavailableItem": { "name": "Biryani Junction", "slug": "biryani-junction-wakad", "item": "Hyderabadi Haleem" },
-  "closed": { "name": "Malvani Masala", "slug": "malvani-masala-shivajinagar" }
+  "closed": { "name": "Malvani Masala", "slug": "malvani-masala-shivajinagar" },
+  "priceChange": { "_note": "For tests that change a price. Set the price back at the end of the test.", "name": "Chaat Street", "slug": "chaat-street-fc-road", "item": "Bhel Puri", "price": 69 }
 }
