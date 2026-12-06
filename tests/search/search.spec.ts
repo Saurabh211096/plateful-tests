@@ -16,7 +16,7 @@ test.describe('Search', () => {
 
   test('no results message for text that matches nothing', async ({ searchPage, page }) => {
     await searchPage.open('xyzqwe');
-    await expect(page.getByText('No results for "xyzqwe"')).toBeVisible();
+    await expect(page.getByText('No results for "xyzqwe" in Pune.')).toBeVisible();
   });
 
   // Regression check for the 1.0 bug: a space after the text returned nothing (fixed in 1.1)
