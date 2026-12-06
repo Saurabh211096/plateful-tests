@@ -14,7 +14,7 @@ test.describe('Search', () => {
     await expect(searchPage.restaurantResults.filter({ hasText: restaurants.second.name })).toBeVisible();
   });
 
-  test.only('no results message for text that matches nothing', async ({ searchPage, page }) => {
+  test('no results message for text that matches nothing', async ({ searchPage, page }) => {
     await searchPage.open('xyzqwe');
     await expect(page.getByText('No results for "xyzqwe"')).toBeVisible();
   });
