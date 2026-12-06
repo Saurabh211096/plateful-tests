@@ -13,7 +13,7 @@ test.describe('Restaurant menu', () => {
   test('an unavailable item cannot be added', async ({ restaurantPage }) => {
     await restaurantPage.open(restaurants.withUnavailableItem.slug);
     const item = restaurantPage.item(restaurants.withUnavailableItem.item);
-    await expect(item).toContainText('Currently unavailable');
+    await expect(item).toContainText('Out of stock');
     await expect(item.getByRole('button', { name: /^Add/ })).toHaveCount(0);
   });
 
